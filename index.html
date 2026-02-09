@@ -1,14 +1,107 @@
 <!DOCTYPE html>
-<html>
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<title>Profile Frame</title>
-<meta property="og:image" content="frame.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Frame Generator</title>
+<style>
+    body {
+        background: #004b39;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+        color: white;
+    }
+
+    h2 {
+        margin-top: 10px;
+        font-size: 22px;
+    }
+
+    #canvasBox {
+        margin: 20px auto;
+        width: 320px;
+        height: 320px;
+    }
+
+    canvas {
+        width: 100%;
+        border-radius: 10px;
+        background: black;
+    }
+
+    input {
+        margin-top: 15px;
+        padding: 10px;
+        background: white;
+        border-radius: 5px;
+    }
+
+    #downloadBtn {
+        background: #e53935;
+        border: none;
+        padding: 12px 25px;
+        margin-top: 15px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        color: white;
+    }
+</style>
 </head>
 <body>
-<h2>Your profile frame is ready.</h2>
-<p>Download the frame below:</p>
-<img src="frame.png" width="90%">
+
+<h2>আপনার ছবি আপলোড করুন</h2>
+
+<input type="file" id="upload" accept="image/*"><br>
+
+<div id="canvasBox">
+    <canvas id="frameCanvas" width="1080" height="1080"></canvas>
+</div>
+
+<button id="downloadBtn">ডাউনলোড করুন</button>
+
+<script>
+const upload = document.getElementById('upload');
+const canvas = document.getElementById('frameCanvas');
+const ctx = canvas.getContext('2d');
+
+let userImage = null;
+let frameImage = new Image();
+
+// এখানে আপনার ফ্রেম PNG লোড হচ্ছে
+frameImage.src = "frame.png";
+
+upload.addEventListener("change", function (event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function () {
+        userImage = new Image();
+        userImage.onload = drawEverything;
+        userImage.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+});
+
+function drawEverything() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // User photo will fill entire canvas
+    ctx.drawImage(userImage, 0, 0, canvas.width, canvas.height);
+
+    // Frame overlay
+    ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
+}
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.download = "profile-frame.png";
+    link.href = canvas.toDataURL();
+    link.click();
+});
+</script>
+
 </body>
 </html>
