@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Profile Frame</title>
-<meta property="og:image" content="frame.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DP Maker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h2>Your profile frame is ready.</h2>
-<p>Download the frame below:</p>
-<img src="frame.png" width="90%">
+
+<div class="container">
+    <h2>Make Your DP</h2>
+
+    <div class="frame-container">
+        <img id="userImage" class="user-image" src="">
+        <img id="frameImage" class="frame" src="frame.png">
+    </div>
+
+    <input type="file" id="upload" accept="image/*">
+    <button onclick="downloadImage()">Download</button>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
